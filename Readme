@@ -1,0 +1,26 @@
+Dynamic Application
+A dynamic application, it generates changes based on content data or usr actions, unlike a static app that always shows the same actions. It generate changes base on event
+
+One thing you all should understand us:
+1. The UI we have been using so far, is rendered with EJS template
+2. Data comes from a database (Mongodb Cluster)
+3. The API supplies data to the frontend
+
+Restful API's
+A system for building backend services using standard HTTP methods:
+GET Fetch data
+POST Create data
+PUT Update data
+DELETE Remove data
+
+I believe you all are familiar with express - for building API Routes, Mongoose - For modeling and querying mongodb, .env for storing credentials, Nodemon - restart server automatically
+
+API - Database Flow
+Client (Frontend) -> API Routes (Express) -> Database (Mongodb Cluster via Mongoose) -> API Response -> UI Display (EJS)
+
+
+Interactive Project
+Edu-Message Board API Project
+
+Problem
+Students will build a small app where users can submit messages, save to database, and view them dynamically

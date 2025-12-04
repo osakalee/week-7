@@ -1,0 +1,21 @@
+{
+  "name": "week7edumessageapi",
+  "version": "1.0.0",
+  "description": "Dynamic Application\r A dynamic application, it generates changes based on content data or usr actions, unlike a static app that always shows the same actions. It generate changes base on event",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon ./server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "method-override": "^3.0.0",
+    "mongoose": "^9.0.0",
+    "nodemon": "^3.1.11"
+  }
+}
