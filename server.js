@@ -31,18 +31,61 @@ mongoose.connect(process.env.MONGO_URI)
 
 // Homepage -> Renders all messages
 app.get("/", async (req, res) => {
-    const message = await Message.find().sort({ createdAt: -1 });
-    res.render("index", { message });
+    const messages = await Message.find().sort({ createdAt: -1 });
+    res.render("index", { messages });
 })
 
+// API: GET - Fetch all messages in JSON
+app.get("/api/messages", async (req, res) => {
+    try{
+        const messages = await Message.find().sort({ createdAt: -1 });
+        res.render("index", { messages });
+    }catch(err){
+        console.error("Fetch error:", err.message);
+        res.render("index", { messages: [] });
+    }
+});
 
 // API: Post - create a JSON message
+app.post("/api/messages", async (req, res) => {
+    try{
+        const { name, email, message } = req.body;
+        const newMsg = new Message({ name, email, message })
+        await newMsg.save();
+        
+        // if from browser form -> res.redirect('/') homepage;
+        if(req.headers.accept && req.header.accept.includes("text/html")){
+            return res.redirect('/');
+        }
+
+        // if from API client -> return JSON response
+        res.status(201).json({ success: true, data: newMsg })
+    }catch(err){
+        res.status(400).json({ success: false, error: err.message });
+    }
+});
+
+// API Delete - delete a message by ID
+app.delete("/api/messages/:id", async (req, res) => {
+    try{
+        await Message.findByIdAndDelete(req.params.id);
+        // if from browser form -> res.redirect('/') homepage;
+        if(req.headers.accept && req.header.accept.includes("text/html")){
+            return res.redirect('/');
+        }
+        // if from API client -> return JSON response
+        res.json({ success: true, message: "Message deleted successfully" });
+    }catch(err){
+        res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+// 404 Handler
+app.use((req, res) => {
+    res.status(404).send("404 - Routes Not Found");
+});
 
 
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 })
-
-
-
-// to parse form data in req.body
